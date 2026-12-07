@@ -24,5 +24,10 @@ def main(argv: List[str], stdin: BinaryIO, stdout: TextIO, stderr: TextIO) -> in
     return 0
 
 
+def main_cli() -> int:
+    """Console-script entry point: run with the process argv and standard streams."""
+    return main(sys.argv[1:], sys.stdin.buffer, sys.stdout, sys.stderr)
+
+
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv[1:], sys.stdin.buffer, sys.stdout, sys.stderr))
